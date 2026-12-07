@@ -52,14 +52,13 @@ Banco de dados: a tabela `historico` tem chave `(produto_id, data)`, então regr
 - **playwright-stealth** `>=2.0`: aplica a API `Stealth().apply_stealth_sync` ao contexto do navegador
 - **rich** `>=13.0`: tabelas e saída formatada no terminal
 - **matplotlib** `>=3.7`: gráfico PNG, com backend `Agg` (sem display)
-- **pandas** `>=2.0`: listado em `requirements.txt`; nenhum módulo do projeto o importa
 - **pydantic** `>=2.0`: modelos de `Loja`, `PontoHistorico`, `Candidato` e `ResultadoProduto`
 - **customtkinter** `>=5.2.1`: interface desktop
 - **Pillow** `>=9.0`: imagem exibida na GUI
 - **sqlite3** (biblioteca padrão): persistência em `data/precos.db`
 - **Sistemas-alvo:** buscape.com.br e zoom.com.br (páginas renderizadas, JSON `__NEXT_DATA__` e endpoint de histórico do Zoom)
 
-Versões resolvidas na validação da publicação: playwright 1.65.3, playwright-stealth 2.0.3, rich 15.0.0, matplotlib 3.11.2, pandas 3.1.2, pydantic 2.14.4, customtkinter 6.0.0, Pillow 13.0.0.
+Versões resolvidas na validação da publicação: playwright 1.65.3, playwright-stealth 2.0.3, rich 15.0.0, matplotlib 3.11.2, pydantic 2.14.4, customtkinter 6.0.0, Pillow 13.0.0.
 
 ## Pré-requisitos
 
@@ -232,8 +231,7 @@ Essas verificações não estão no repositório e não são reproduzidas por um
 - **Heurística de prós e contras.** A análise é feita por substring de palavras-chave, sobre até 10 comentários da página. Há falsos positivos: por exemplo, "Bateria excelente" também gera o aspecto "Desempenho / velocidade", porque "lent" está contido em "excelente". A nota também pode aparecer com ponto decimal em um item (ex.: "4.8/5") e com vírgula em outros.
 - **Classe de energia.** Em medidas nos títulos, "Classe A+++" é exibida como "Classe A".
 - **Fins de linha do TXT.** O arquivo de resumo usa a quebra de linha do sistema: CRLF no Windows e LF no Linux.
-- **Dependências não utilizadas.** `pandas` está em `requirements.txt`, mas nenhum módulo o importa. Ele permanece na lista por decisão do autor, não por necessidade do código.
-- **Mínimos de versão parcialmente verificados.** Foram validados os mínimos de playwright 1.40.0, playwright-stealth 2.0.0, rich 13.0.0 e customtkinter 5.2.1. Para customtkinter 5.2.0, a importação falha em Python 3.12 ou superior (ausência do `distutils`), por isso o piso foi elevado para 5.2.1. Os mínimos de matplotlib, pandas, Pillow e pydantic não foram verificados, porque não há wheels para Python 3.14 nessas versões.
+- **Mínimos de versão parcialmente verificados.** Foram validados os mínimos de playwright 1.40.0, playwright-stealth 2.0.0, rich 13.0.0 e customtkinter 5.2.1. Para customtkinter 5.2.0, a importação falha em Python 3.12 ou superior (ausência do `distutils`), por isso o piso foi elevado para 5.2.1. Os mínimos de matplotlib, Pillow e pydantic não foram verificados, porque não há wheels para Python 3.14 nessas versões.
 - **Linters não executados.** Não foram rodados ruff, flake8, black, mypy, shellcheck, shfmt nem PSScriptAnalyzer, pois não estavam instalados no ambiente de validação.
 - **Launcher Linux não executado.** O `iniciar_monitor_precos.sh` foi verificado apenas por sintaxe (`bash -n`).
 - **Produtos sem ficha técnica.** Quando a página não publica ficha técnica (comum em móveis e marketplace), o relatório informa a ausência do dado em vez de inferi-lo. Medidas, voltagem e energia só aparecem se citadas nos títulos, e são rotuladas como tal.
