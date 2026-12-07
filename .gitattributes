@@ -1,0 +1,15 @@
+# Normalizacao geral: o Git decide para arquivos de texto nao listados abaixo.
+* text=auto
+
+# CRLF obrigatorio: cmd.exe (.bat) e WScript (.vbs) falham com LF; .ps1 padroniza no Windows.
+*.bat text eol=crlf
+*.vbs text eol=crlf
+*.ps1 text eol=crlf
+
+# LF obrigatorio: shebang com CR (#!/usr/bin/env bash^M) quebra no Linux.
+*.sh  text eol=lf
+*.py  text eol=lf
+*.md  text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.toml text eol=lf

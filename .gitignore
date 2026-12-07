@@ -1,0 +1,52 @@
+# Ambientes virtuais e cache Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Segredos e configuracao local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Dados gerados em tempo de execucao (a estrutura das pastas e mantida via .gitkeep)
+data/precos.db
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite
+data/*.sqlite3
+data/debug/
+*.db-journal
+*.sqlite
+*.sqlite3
+reports/*.png
+reports/*.txt
+!data/.gitkeep
+!reports/.gitkeep
+
+# Logs
+*.log
+
+# Playwright
+playwright-report/
+test-results/
+.playwright/
+
+# IDE / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Relatorios intermediarios da esteira (nao publicar)
+.factory/
